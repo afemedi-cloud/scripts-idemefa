@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Comunicados Inteligentes IDEMEFA
 // @namespace    http://tampermonkey.net/
-// @version      1.6
+// @version      1.7
 // @description  Versión que se auto-elimina en impresiones y PDFs para no tapar contenido
 // @author       Admin IDEMEFA
 // @match        https://system.admcloud.net/*
