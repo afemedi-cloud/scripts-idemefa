@@ -16,10 +16,12 @@
 (function() {
     'use strict';
 
+    // 1. Filtro de URL para evitar ejecución en páginas de documentos
     const path = window.location.pathname.toLowerCase();
     const search = window.location.search.toLowerCase();
     if (path.includes('report') || path.includes('pdf') || search.includes('print')) return;
 
+    // Tu URL de Gist para los datos JSON
     const URL_GIST = "https://gist.githubusercontent.com/afemedi-cloud/614cf47c8f111eb2f64485ed90b903d0/raw/comunicados.json";
 
     GM_xmlhttpRequest({
