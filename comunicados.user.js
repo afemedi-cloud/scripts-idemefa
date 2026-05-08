@@ -9,8 +9,8 @@
 // @exclude      *://system.admcloud.net/Pdf/*
 // @grant        GM_xmlhttpRequest
 // @connect      gist.githubusercontent.com
-// @updateURL    https://raw.githubusercontent.com/TU_USUARIO/REPOS_NAME/main/comunicados.user.js
-// @downloadURL  https://raw.githubusercontent.com/TU_USUARIO/REPOS_NAME/main/comunicados.user.js
+// @updateURL    https://raw.githubusercontent.com/afemedi-cloud/scripts-idemefa/main/comunicados.user.js
+// @downloadURL  https://raw.githubusercontent.com/afemedi-cloud/scripts-idemefa/main/comunicados.user.js
 // ==/UserScript==
 
 (function() {
@@ -21,7 +21,7 @@
     const search = window.location.search.toLowerCase();
     if (path.includes('report') || path.includes('pdf') || search.includes('print')) return;
 
-    // Tu URL de Gist para los datos JSON sigue igual
+    // Tu URL de Gist para los datos JSON
     const URL_GIST = "https://gist.githubusercontent.com/afemedi-cloud/614cf47c8f111eb2f64485ed90b903d0/raw/comunicados.json";
 
     GM_xmlhttpRequest({
