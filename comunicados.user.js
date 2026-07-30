@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Comunicados Inteligentes IDEMEFA
 // @namespace    http://tampermonkey.net/
-// @version      1.7
-// @description  Versión que se auto-elimina en impresiones y PDFs para no tapar contenido
+// @version      1.8
+// @description  Versión que se auto-elimina en impresiones, PDFs y PickLists para no tapar contenido
 // @author       Admin IDEMEFA
 // @match        https://system.admcloud.net/*
 // @exclude      *://system.admcloud.net/Reports/*
 // @exclude      *://system.admcloud.net/Pdf/*
+// @exclude      *://system.admcloud.net/*/PickList/*
 // @grant        GM_xmlhttpRequest
 // @connect      gist.githubusercontent.com
 // @updateURL    https://raw.githubusercontent.com/afemedi-cloud/scripts-idemefa/main/comunicados.user.js
@@ -16,10 +17,19 @@
 (function() {
     'use strict';
 
-    // 1. Filtro de URL para evitar ejecución en páginas de documentos
+    // 1. Filtro de URL ampliado para evitar la ejecución en páginas de picking, reportes y plantillas de impresión
     const path = window.location.pathname.toLowerCase();
     const search = window.location.search.toLowerCase();
-    if (path.includes('report') || path.includes('pdf') || search.includes('print')) return;
+    
+    if (
+        path.includes('report') || 
+        path.includes('pdf') || 
+        path.includes('picklist') || 
+        search.includes('print') || 
+        search.includes('templateid')
+    ) {
+        return;
+    }
 
     // Tu URL de Gist para los datos JSON
     const URL_GIST = "https://gist.githubusercontent.com/afemedi-cloud/614cf47c8f111eb2f64485ed90b903d0/raw/comunicados.json";
